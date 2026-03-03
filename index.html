@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Wael ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+        text-align: center;
+        color: white;
+      }
+
+      /* QUESTION */
+      .container {
+        margin-top: 100px;
+      }
+
+      h2 {
+        font-size: 35px;
+      }
+
+      button {
+        padding: 12px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 15px;
+        transition: 0.3s;
+      }
+
+      .yes {
+        background: white;
+        color: #ff4d6d;
+      }
+
+      .no {
+        background: #ff4d6d;
+        color: white;
+      }
+
+      .no:hover {
+        position: absolute;
+        top: calc(10% + 80% * random());
+      }
+
+      /* RESULT */
+      .result {
+        display: none;
+        margin-top: 50px;
+      }
+
+      /* HEART */
+      .heart-wrapper {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 40px auto;
+      }
+
+      .heart {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        background: red;
+        top: 30px;
+        left: 30px;
+        transform: rotate(-45deg);
+        animation: beat 1s infinite;
+      }
+
+      .heart:before,
+      .heart:after {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        background: red;
+        border-radius: 50%;
+      }
+
+      .heart:before {
+        top: -70px;
+        left: 0;
+      }
+
+      .heart:after {
+        left: 70px;
+        top: 0;
+      }
+
+      /* NAME */
+      .name {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        text-shadow: 0 0 15px white;
+      }
+
+      /* HEART ANIMATION */
+      @keyframes beat {
+        0% {
+          transform: rotate(-45deg) scale(1);
+        }
+        50% {
+          transform: rotate(-45deg) scale(1.15);
+        }
+        100% {
+          transform: rotate(-45deg) scale(1);
+        }
+      }
+
+      /* RAINING HEARTS */
+      .falling {
+        position: absolute;
+        color: white;
+        font-size: 20px;
+        animation: fall 5s linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh);
+        }
+        100% {
+          transform: translateY(110vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="question">
+      <h2>Do you love me? 💕</h2>
+      <button class="yes" onclick="showLove()">Yes</button>
+      <button class="no" onclick="moveNo(this)">No</button>
+    </div>
+
+    <div class="result" id="result">
+      <h2>I knew it 😍</h2>
+
+      <div class="heart-wrapper">
+        <div class="heart"></div>
+        <div class="name" id="typedName"></div>
+      </div>
+    </div>
+
+    <audio
+      id="music"
+      src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    ></audio>
+
+    <script>
+      /* YES CLICK */
+      function showLove() {
+        document.getElementById("question").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        typeName("Rima");
+        document.getElementById("music").play();
+        createHearts();
+      }
+
+      /* TYPING EFFECT */
+      function typeName(text) {
+        let i = 0;
+        let speed = 200;
+        function typing() {
+          if (i < text.length) {
+            document.getElementById("typedName").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }
+
+      /* MOVING NO BUTTON */
+      function moveNo(btn) {
+        btn.style.position = "absolute";
+        btn.style.top = Math.random() * 80 + "%";
+        btn.style.left = Math.random() * 80 + "%";
+      }
+
+      /* HEART RAIN */
+      function createHearts() {
+        setInterval(() => {
+          let heart = document.createElement("div");
+          heart.className = "falling";
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = Math.random() * 20 + 15 + "px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 5000);
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
